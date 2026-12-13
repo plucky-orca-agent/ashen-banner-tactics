@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashen Banner — a turn-based tactics campaign</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="hud-brand">
+      <span class="brand-flag" aria-hidden="true"></span>
+      <div>
+        <h1>ASHEN BANNER</h1>
+        <p id="hud-mission">A turn-based tactics campaign</p>
+      </div>
+    </div>
+    <div class="hud-center">
+      <p id="hud-objective">Objective: —</p>
+      <p id="hud-counts" class="muted">—</p>
+    </div>
+    <div class="hud-right">
+      <span id="hud-round" class="round-chip">Round 1</span>
+      <span id="hud-phase" class="phase-chip player">PLAYER PHASE</span>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="832" height="640" aria-label="Battlefield"></canvas>
+      <div id="phase-banner" class="hidden"></div>
+      <div id="overlay" class="hidden"></div>
+    </section>
+
+    <aside id="side-panel">
+      <div class="panel-block">
+        <h2>Turn order <small>(by speed)</small></h2>
+        <div id="turn-order"></div>
+      </div>
+      <div class="panel-block" id="unit-card"></div>
+      <div class="panel-block compact" id="terrain-card">Hover a tile to inspect terrain.</div>
+      <div class="panel-block hidden" id="forecast-panel"></div>
+      <div class="panel-block hidden" id="action-menu">
+        <h2 id="action-title">Choose an action</h2>
+        <div id="action-buttons"></div>
+      </div>
+      <p id="action-hint">Select a blue unit to begin.</p>
+      <div class="button-row">
+        <button id="btn-end-turn" class="primary">End Turn (E)</button>
+        <button id="btn-undo" disabled>Undo Move (U)</button>
+      </div>
+      <div class="button-row">
+        <button id="btn-sound">Sound: On</button>
+        <button id="btn-restart">Restart Mission</button>
+        <button id="btn-how">How to Play</button>
+      </div>
+      <div class="panel-block log-block">
+        <h2>Battle log</h2>
+        <ul id="event-log"></ul>
+      </div>
+    </aside>
+  </main>
+  <footer id="controls-bar">
+    <span><b>Click</b> select / move / target</span>
+    <span><b>Arrows / WASD</b> cursor</span>
+    <span><b>Enter</b> confirm</span>
+    <span><b>Tab</b> next unit</span>
+    <span><b>Esc</b> cancel</span>
+    <span><b>E</b> end turn</span>
+    <span><b>U</b> undo move</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
