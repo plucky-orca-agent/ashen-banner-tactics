@@ -13,6 +13,7 @@ export function keyAction(event) {
   if (key === 'e') return { type: 'endTurn' };
   if (key === 'u') return { type: 'undo' };
   if (key === 'm') return { type: 'mute' };
+  if (/^[1-9]$/.test(key)) return { type: 'actionIndex', index: Number(key) - 1 };
   return null;
 }
 

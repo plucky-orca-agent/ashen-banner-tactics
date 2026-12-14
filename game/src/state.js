@@ -72,12 +72,23 @@ export function forecastCombat(battle, attacker, defender, options = {}) {
   const defenderCanCounter = defender.alive
     && dist >= defender.rangeMin
     && canAttackFrom(battle, defender, attacker);
-  if (defenderCanCounter && strike.damage < defender.hp) {
+  if (defenderCanCounter) {
+    // A lethal-looking strike still draws a counter when it misses, so the
+    // forecast reports the counter either way and flags the condition.
     const counter = strikeNumbers(battle, defender, attacker, {});
     counterDamage = counter.damage;
     counterHit = counter.hit;
   }
-  return { ...strike, counterDamage, counterHit, defenderCanCounter };
+  return {
+    ...strike,
+    critDamage: Math.round(strike.damage * 1.6),
+    lethal: strike.damage >= defender.hp,
+    counterDamage,
+    counterHit,
+    counterLethal: counterDamage >= attacker.hp,
+    counterOnlyIfSurvives: defenderCanCounter && strike.damage >= defender.hp,
+    defenderCanCounter,
+  };
 }
 
 /**

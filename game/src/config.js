@@ -13,17 +13,17 @@ export const PALETTE = {
   playerDark: '#1d4e96',
   enemy: '#c33b32',
   enemyDark: '#8c2721',
-  moveFill: 'rgba(30, 110, 255, 0.38)',
+  moveFill: 'rgba(35, 115, 255, 0.22)',
   moveEdge: 'rgba(150, 205, 255, 0.95)',
-  attackFill: 'rgba(225, 40, 60, 0.34)',
+  attackFill: 'rgba(225, 40, 60, 0.26)',
   attackEdge: 'rgba(255, 130, 130, 0.95)',
   healFill: 'rgba(80, 220, 140, 0.34)',
 };
 
 export const DIFFICULTIES = {
-  story: { label: 'Story', enemyHp: 0.85, enemyAtk: -1, note: 'Gentler foes, learn the ropes.' },
+  story: { label: 'Story', enemyHp: 0.8, enemyAtk: -2, note: 'Gentler foes, learn the ropes.' },
   normal: { label: 'Normal', enemyHp: 1.0, enemyAtk: 0, note: 'The intended campaign.' },
-  hard: { label: 'Hard', enemyHp: 1.18, enemyAtk: 2, note: 'Tougher, harder-hitting enemies.' },
+  hard: { label: 'Hard', enemyHp: 1.08, enemyAtk: 1, note: 'Tougher, harder-hitting enemies.' },
 };
 
 /** Deterministic RNG so screenshot scenes and replays are stable. */

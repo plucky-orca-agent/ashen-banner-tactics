@@ -28,8 +28,11 @@ forecast before you commit.
 - **Mira, Cleric** — heals adjacent allies for 10 HP. *Renewal* heals everyone beside her.
 
 Enemies — Raiders, Bowmen, Brutes, Hexers and the boss Ash Warden — pathfind
-over terrain costs, prefer wounded and valuable targets (they hunt your
-Cleric), stand in cover, and use their own skills.
+over terrain costs (routing over bridges instead of pacing the riverbank),
+prefer wounded and valuable targets (they hunt your Cleric), stand in cover,
+keep their distance when ranged, avoid ending a turn where the whole squad
+can hit back, retreat to cover when badly wounded with no kill on offer, and
+spend their skills when the extra power changes the outcome.
 
 ## Campaign
 
@@ -38,28 +41,45 @@ Cleric), stand in cover, and use their own skills.
 3. **Banner at the Gate** — reach the Ashen Gate, or rout every defender.
 
 XP from hits, kills and heals levels units up (stat growth per class); levels
-persist between missions and the squad heals at camp. Three difficulties
+persist between missions and the squad heals at camp. Restarting or retrying a
+mission restores the squad exactly as it entered (no farming levels from a
+failed attempt) and reshuffles combat luck. Three difficulties
 (Story / Normal / Hard) scale enemy HP and attack. Result screens report
-rounds, foes felled, units lost, damage dealt and the MVP.
+rounds, foes felled, units lost, damage dealt, the MVP and every member's
+kills / damage / healing.
 
 ## How to play
 
-- **Click** a blue unit: blue tiles are movement range, red tiles are attack
-  reach, and hovering a blue tile previews the path. Click a tile to move,
-  then choose **Attack / Skill / Heal / Wait**.
-- Targeting shows a **forecast** — damage, hit %, crit % (×1.6), terrain
-  bonuses and the enemy's counterattack. Click the target again to strike.
+- **Click** a blue unit: blue tiles are movement range, hatched red tiles are
+  attack reach, and hovering a blue tile previews the gold path with its move
+  cost. Click a tile to move, then choose **Attack / Skill / Heal / Wait**
+  (or keys **1–4**). Clicking a foe already in range jumps straight to the
+  forecast. **Hover any enemy** to see its danger range — pale red is where it
+  can move, hatched red where it can strike.
+- Targeting shows a **forecast** — damage, the target's HP bar before → after,
+  hit %, crit % and crit damage (×1.6), a **LETHAL** tag when the blow would
+  fell the target, terrain bonuses and the enemy's counterattack (including
+  the counter that still lands if a lethal strike misses, and a warning when
+  that counter could fell your unit). Hover to preview, click to strike.
 - **Terrain:** forest +1 DEF/+20 evasion, village +2/+10, fort +3/+15, high
   ground +1 DEF/+10 evasion and +1 range/+10 hit for ranged units, rivers are
   impassable except at bridges. Forest and hills cost 2 movement to enter.
-- **Keyboard:** arrows/WASD move the cursor, Enter/Space confirms, Tab cycles
-  to the next ready unit, Esc cancels, **E** ends the turn, **U** undoes a
-  move before acting, **M** mutes.
-- Acted units grey out; the turn-order strip (by speed), phase banner, round
-  counter, unit/terrain cards and battle log keep the state readable.
-  Animations include path movement, attack lunges, floating damage numbers,
-  crit screen-shake, miss reasons ("Miss — forest cover!"), death fades and
-  level-up banners. Sound is WebAudio bleeps, mutable from the HUD.
+  Roads join their neighbours, and range overlays are drawn as one clean
+  region so the terrain stays readable underneath.
+- **Keyboard:** arrows/WASD move the cursor, Enter/Space confirms (and presses
+  the primary button on menu screens), Tab cycles to the next ready unit,
+  **1–4** pick an action, Esc cancels, **E** ends the turn (press twice while
+  units are still ready — the first press asks), **U** undoes a move before
+  acting, **M** mutes.
+- Acted units grey out with a ✓; ready units pulse, skill-ready units carry a
+  ★, and badly wounded units pulse red. The squad & foes strip (ready/acted,
+  HP), phase banner, round counter, objective with boss HP, unit/terrain
+  cards with status chips, and a colour-coded battle log keep the state
+  readable. Animations include eased step-hop movement with dust, melee
+  lunges with recoil, arcing arrows/embers/hexes, impact sparks and rings,
+  heal crosses, pop-in damage numbers, crit screen-shake, miss reasons
+  ("Miss — forest cover!"), death bursts and level-up banners. Sound is
+  WebAudio bleeps, mutable from the HUD.
 
 ## Run locally
 
